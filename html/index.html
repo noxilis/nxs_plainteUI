@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Plainte — Service</title>
+
+<style>
+body{
+    display:none;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background:rgba(0, 0, 0, 0);
+    overflow:hidden;
+}
+
+/* ✅ Cadre tablette */
+.tablet-frame{
+    width:950px;
+    height:600px;
+    border-radius:26px;
+    padding:18px;
+    background:#0c0c0c;
+    border:3px solid rgba(255,255,255,0.12);
+    box-shadow:
+        0 0 30px rgba(0,0,0,0.8),
+        inset 0 0 10px rgba(255,255,255,0.06);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ✅ Écran vitre + enfoncé */
+.tablet{
+    width:100%;
+    height:100%;
+    border-radius:18px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+
+    background:rgba(10,20,40,0.85);
+    backdrop-filter:blur(5px);
+    -webkit-backdrop-filter:blur(5px);
+
+    box-shadow:
+        inset 0 0 22px rgba(0,0,0,0.6),
+        inset 0 -3px 3px rgba(255,255,255,0.05);
+}
+
+/* ✅ Header */
+.top-header{
+    height:68px;
+    display:flex;
+    align-items:center;
+    padding:0 22px;
+    gap:14px;
+    border-bottom:2px solid rgba(255,255,255,0.12);
+    box-shadow:0 3px 8px rgba(0,0,0,0.4);
+    color:white;
+    font-size:22px;
+    font-weight:700;
+}
+
+.lspd .top-header{ background:#1f3f68; }
+.bcso .top-header{ background:#114221; }
+
+.logo{ height:46px; }
+
+/* ✅ Contenu */
+.views{
+    flex:1;
+    overflow:auto;
+    padding:22px;
+}
+.views::-webkit-scrollbar{ width:8px; }
+.views::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,0.15);
+    border-radius:5px;
+}
+
+/* ✅ Textes */
+h3{
+    color:white !important;
+    margin:14px 0 8px;
+    border-bottom:1px solid rgba(255,255,255,0.35);
+    text-transform:uppercase;
+    font-size:15px;
+}
+
+/* ✅ Champs */
+input, textarea, select{
+    width:100%;
+    margin-top:5px;
+    margin-bottom:14px;
+    padding:11px;
+    border-radius:6px;
+    border:1px solid rgba(255,255,255,0.18);
+    background:rgba(255,255,255,0.1);
+    color:#fff !important;
+    transition:.2s;
+}
+
+input:hover, textarea:hover, select:hover{
+    background:rgba(255,255,255,0.18);
+}
+input:focus, textarea:focus, select:focus{
+    border-color:#4c8aff;
+    box-shadow:0 0 10px rgba(76,138,255,0.4);
+}
+
+.btn{
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+    transition:.2s;
+}
+.btn-blue{ background:#2f67d5; }
+.btn-blue:hover{ background:#3e7aff; }
+.btn-gray{ background:#555; }
+.btn-gray:hover{ background:#777; }
+.btn-red{ background:#b82b2b; }
+.btn-red:hover{ background:#d93a3a; }
+
+/* ✅ LISTE */
+.card{
+    background:rgba(0,0,0,0.25);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:8px;
+    padding:12px;
+    margin-bottom:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+}
+
+.pill{
+    padding:2px 8px;
+    border-radius:50px;
+    font-size:12px;
+    border:1px solid rgba(255,255,255,0.25);
+}
+.open{ background:#144ea5; }
+.closed{ background:#1b3c21; }
+
+/* ✅ Modal */
+#modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.65);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+.modal-box{
+    width:700px;
+    max-height:80vh;
+    overflow:auto;
+    background:#081526;
+    border-radius:12px;
+    padding:20px;
+    color:white;
+}
+.img-box{
+    width:100%;
+    height:260px;
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:8px;
+    background-size:cover;
+    background-position:center;
+    margin-top:10px;
+}
+
+/* Boutons propres + plus petits */
+button {
+    padding: 9px 20px;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.12s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+/* ENVOYER = BLEU / FERMER = GRIS */
+.send {
+    background: #2d6dff;
+    color: white;
+}
+.close {
+    background: #555;
+    color: white;
+}
+
+/* ✅ SUPPRESSION DE LA BARRE GRIS CLAIR SOUS LES INPUTS */
+input, textarea, select {
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+/* ✅ TEXTES TOUJOURS BLANCS PARTOUT */
+label, h3, span, p {
+    color: white !important;
+}
+/* Supprime la barre de fond */
+input, textarea, select {
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+/* Supprime totalement la barre de scroll horizontale & verticale */
+.views::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+}
+
+body::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Empêche aussi la scroll bar d’apparaitre */
+.views {
+    overflow-x: hidden !important;
+}
+
+/* Animation ouverture */
+.tablet-frame {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: 0.25s ease;
+}
+
+/* Quand visible, on applique une classe */
+.tablet-frame.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Animation entrée/sortie type iOS */
+.tablet-frame {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* Quand visible */
+.tablet-frame.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+select option {
+    color: #000 !important;
+    background: #b1b1b1; /* fond blanc pour la liste */
+}
+
+.tablet-frame {
+    transition: opacity 0.25s ease-in-out;
+    opacity: 1;
+}
+
+.tablet-frame:not(:hover) {
+    opacity: 0.75; /* tablette légèrement transparente */
+}
+
+</style>
+</head>
+
+<body class="lspd">
+<div class="tablet-frame">
+  <div class="tablet">
+
+    <div class="top-header">
+        <img id="logo" class="logo" src="logo.png">
+        <span id="header-title">LSPD — Dépôt de plainte</span>
+    </div>
+
+    <div class="views">
+
+        <!-- ✅ DÉPÔT CITOYEN -->
+        <div id="view-citoyen">
+            <h3>Victime</h3>
+
+            <label>Nom & Prénom *</label>
+            <input id="victim_name">
+
+            <label>Date de naissance</label>
+            <input id="victim_dob" type="date">
+
+            <label>Sexe *</label>
+            <select id="victim_gender">
+                <option value="">— Sélectionner —</option>
+                <option>Homme</option><option>Femme</option><option>Autre</option>
+            </select>
+
+            <label>Téléphone / Discord</label>
+            <input id="victim_phone">
+
+            <h3>Accusé</h3>
+
+            <label>Nom & Prénom</label>
+            <input id="target_name">
+
+            <label>Description *</label>
+            <textarea id="description"></textarea>
+
+            <label>Image (URL)</label>
+            <input id="image_url">
+
+            <h3>Détails *</h3>
+            <textarea id="reason"></textarea>
+
+            <label>Date des faits</label>
+            <input id="incident_date" type="date">
+
+            <button class="btn-blue" onclick="send()">Envoyer</button>
+            <button class="btn-gray" onclick="closeUI()">Fermer</button>
+        </div>
+
+        <!-- ✅ PANEL POLICE -->
+        <div id="view-police" style="display:none;">
+            <h3>Gestion des plaintes</h3>
+
+            <input id="search" placeholder="Rechercher...">
+            <select id="filter">
+                <option value="all">Tous</option>
+                <option value="open">Ouverts</option>
+                <option value="closed">Fermés</option>
+            </select>
+
+            <button class="btn-blue" onclick="refreshList()">Rafraîchir</button>
+            <button class="btn-gray" onclick="closeUI()">Fermer</button>
+
+            <div id="list"></div>
+        </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ✅ MODAL -->
+<div id="modal">
+    <div class="modal-box">
+        <h2 id="m-title"></h2>
+        <p><b>Victime:</b> <span id="m-victim"></span></p>
+        <p><b>Accusé:</b> <span id="m-target"></span></p>
+        <p><b>Date:</b> <span id="m-date"></span></p>
+        <p><b>Description:</b></p>
+        <p id="m-desc"></p>
+        <div id="m-img" class="img-box" style="display:none;"></div>
+
+        <button id="close-case" class="btn-red">Clôturer</button>
+        <button class="btn-gray" onclick="hideModal()">Fermer</button>
+    </div>
+</div>
+
+<script>
+
+let dept = "police";
+
+// ✅ Raccourcis propres
+const el = id => document.getElementById(id);
+
+// ✅ OUVERTURE UI
+window.addEventListener("message", e => {
+
+    if (e.data.action === "openCitizen") {
+document.body.style.display="flex";
+
+setTimeout(() => {
+    document.querySelector(".tablet-frame").classList.add("show");
+}, 10);
+
+        dept = e.data.department;
+
+        if (dept === "sheriff") {
+            document.body.className = "bcso";
+            el("logo").src = "logob.png";
+            el("header-title").textContent = "BCSO — Dépôt de plainte";
+        } else {
+            document.body.className = "lspd";
+            el("logo").src = "logo.png";
+            el("header-title").textContent = "LSPD — Dépôt de plainte";
+        }
+
+        el("view-citoyen").style.display = "block";
+        el("view-police").style.display = "none";
+    }
+
+    if (e.data.action === "openPolice") {
+document.body.style.display="flex";
+setTimeout(() => {
+    document.querySelector(".tablet-frame").classList.add("show");
+}, 10);
+
+        dept = e.data.department;
+
+        if (dept === "sheriff") {
+            document.body.className = "bcso";
+            el("logo").src = "logob.png";
+            el("header-title").textContent = "BCSO — Dossiers de plaintes";
+        } else {
+            document.body.className = "lspd";
+            el("logo").src = "logo.png";
+            el("header-title").textContent = "LSPD — Dossiers de plaintes";
+        }
+
+        el("view-citoyen").style.display = "none";
+        el("view-police").style.display = "block";
+
+        refreshList();
+    }
+
+    if (e.data.action === "listData") {
+        render(e.data.items || []);
+    }
+});
+
+// ✅ ESC POUR FERMER
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeUI();
+});
+
+// ✅ ENVOI PLAINTE
+function send() {
+    fetch(`https://${GetParentResourceName()}/sendComplaint`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            department: dept,
+            victim_name: el("victim_name").value,
+            victim_dob: el("victim_dob").value,
+            victim_gender: el("victim_gender").value,
+            victim_phone: el("victim_phone").value,
+            target_name: el("target_name").value,
+            description: el("description").value,
+            image_url: el("image_url").value,
+            reason: el("reason").value,
+            incident_date: el("incident_date").value
+        })
+    });
+
+    closeUI();
+}
+
+// ✅ RAFRAICHIR LISTE
+function refreshList() {
+    fetch(`https://${GetParentResourceName()}/policeFetch`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            q: el("search").value,
+            status: el("filter").value
+        })
+    });
+}
+
+// ✅ AFFICHAGE LISTE
+function render(items) {
+    const list = el("list");
+    list.innerHTML = "";
+
+    if (!items.length) {
+        list.innerHTML = "<p>Aucune plainte</p>";
+        return;
+    }
+
+    items.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+            <div>
+                <b>#${p.id}</b> — ${p.victim_name} → ${p.target_name}
+            </div>
+            <div>
+                <span class="pill ${p.status}">${p.status === "open" ? "OUVERT" : "CLOS"}</span>
+                <button class="btn-blue">Voir</button>
+            </div>
+        `;
+
+        div.querySelector("button").onclick = () => openModal(p);
+        list.appendChild(div);
+    });
+}
+
+// ✅ MODAL
+function openModal(p) {
+    el("modal").style.display = "flex";
+
+    el("m-title").textContent = "Plainte #" + p.id;
+    el("m-victim").textContent = p.victim_name;
+    el("m-target").textContent = p.target_name || "Inconnu";
+    el("m-date").textContent = p.incident_date;
+    el("m-desc").textContent = p.reason || "";
+
+    if (p.image_url && p.image_url.startsWith("http")) {
+        el("m-img").style.display = "block";
+        el("m-img").style.backgroundImage = `url('${p.image_url}')`;
+    } else {
+        el("m-img").style.display = "none";
+    }
+
+    el("close-case").onclick = () => {
+        fetch(`https://${GetParentResourceName()}/policeClose`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: p.id })
+        });
+        hideModal();
+        setTimeout(refreshList, 300);
+    }
+}
+
+function hideModal() {
+    el("modal").style.display = "none";
+}
+
+// ✅ FERMETURE TOTALE
+function closeUI() {
+const frame = document.querySelector(".tablet-frame");
+frame.classList.remove("show");
+
+setTimeout(() => {
+    document.body.style.display="none";
+    fetch(`https://${GetParentResourceName()}/close`,{method:"POST"});
+}, 200); // laisse le temps à l’animation
+}
+
+</script>
+
+</body>
+</html>
